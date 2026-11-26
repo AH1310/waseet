@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1766b5">
+  <meta name="description" content="وسيط، منصة للعمل والخدمات عبر الإنترنت">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="وسيط">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/waseet-apple-touch.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/waseet-192.png">
+  <link rel="stylesheet" href="/app.css">
+  <title>وسيط | WASEET</title>
+</head>
+<body>
+  <div id="loader" role="status" aria-label="جاري تحميل وسيط"><div class="loader-w">W</div><span>جاري تحميل وسيط</span></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="وسيط الصفحة الرئيسية"><span class="brand-mark">W</span><span><b>وسيط</b><small>WASEET</small></span></a>
+    <div class="top-actions"><button id="theme-toggle" class="icon-btn" aria-label="تغيير الوضع">☾</button><button id="auth-toggle" class="btn small">دخول</button></div>
+  </header>
+  <main class="wrap">
+    <section id="hero" class="hero"><div><span class="eyebrow">منصة العمل عبر الإنترنت</span><h1>خلّي شغلك يوصل<br><em>للعالم</em></h1><p>اعرض خدماتك، انشر مشروعك، وتواصل مع أصحاب العمل في مكان واحد.</p><button class="btn" data-go="market">استكشف الأعمال</button></div><div class="hero-art"><div class="hero-w">W</div><span>وسيـط</span></div></section>
+    <section id="auth-view" class="card auth-card hidden"><div class="section-head"><div><h2 id="auth-title">تسجيل الدخول</h2><p>ابدأ باستخدام بريدك الإلكتروني.</p></div><button id="auth-close" class="icon-btn" aria-label="إغلاق">×</button></div>
+      <div class="auth-tabs"><button id="login-tab" class="tab active">دخول</button><button id="signup-tab" class="tab">إنشاء حساب</button></div>
+      <form id="auth-form" class="stack"><label id="name-wrap" class="hidden">الاسم الظاهر<input id="display-name" autocomplete="name"></label><label id="username-wrap" class="hidden">اسم المستخدم (إنجليزي، فريد)<input id="username" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}"></label><label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" required></label><label>كلمة المرور<input id="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="btn" type="submit" id="auth-submit">دخول</button><p id="auth-message" class="message" aria-live="polite"></p></form>
+    </section>
+    <section id="app-view" class="hidden">
+      <div class="welcome card"><div><span class="eyebrow">أهلًا بك</span><h2 id="welcome-name">في وسيط</h2><p>مكان واحد للخدمات والمشاريع الرقمية.</p></div><button id="logout" class="btn outline small">خروج</button></div>
+      <nav class="nav-pills" aria-label="القائمة"><button data-view="market" class="pill active">السوق</button><button data-view="chats" class="pill">الدردشة</button><button data-view="notifications" class="pill">الإشعارات <span id="notification-count" class="count hidden">0</span></button><button data-view="feedback" class="pill">الشكاوى والاقتراحات</button><button data-view="admin" id="admin-nav" class="pill hidden">الإدارة</button></nav>
+      <section id="market-view" class="view">
+        <div class="section-head"><div><h2>الخدمات والمشاريع</h2><p>ابحث عن خدمة أو انشر طلب مشروعك.</p></div></div>
+        <form id="listing-form" class="card stack"><h3>أضف خدمة أو طلب مشروع</h3><div class="field-grid"><label>نوع الإعلان<select id="listing-type"><option value="service">أعرض خدمة</option><option value="request">أطلب تنفيذ مشروع</option></select></label><label>التصنيف<select id="listing-category"><option value="design">تصميم وجرافيك</option><option value="programming">برمجة وتطوير</option><option value="writing-translation">كتابة وترجمة</option><option value="digital-marketing">تسويق رقمي</option><option value="video-audio">فيديو وصوت</option><option value="business-consulting">أعمال واستشارات</option><option value="admin-support">مساعدة افتراضية</option><option value="education">تعليم وتدريب</option><option value="other">أخرى</option></select></label></div><label>العنوان<input id="listing-title" maxlength="120" required></label><label>التفاصيل<textarea id="listing-description" rows="3" maxlength="5000" required></textarea></label><div class="field-grid"><label>الميزانية من<input id="budget-min" type="number" min="0" step="0.01"></label><label>إلى<input id="budget-max" type="number" min="0" step="0.01"></label><label>العملة<select id="currency"><option>USD</option><option>EGP</option><option>SAR</option><option>AED</option><option>EUR</option><option>GBP</option></select></label></div><button class="btn" type="submit">نشر الإعلان</button><p id="listing-message" class="message"></p></form>
+        <div class="toolbar"><input id="search" placeholder="ابحث في الخدمات والمشاريع"><select id="filter-type"><option value="">الكل</option><option value="service">خدمات</option><option value="request">مشاريع</option></select></div><div id="listings" class="cards-grid"></div>
+      </section>
+      <section id="chats-view" class="view hidden"><div class="section-head"><div><h2>الدردشة</h2><p>محادثاتك مع أصحاب الخدمات والمشاريع.</p></div></div><div class="chat-layout card"><aside id="conversation-list" class="conversation-list"></aside><div class="chat-pane"><div id="chat-empty" class="empty">اختر محادثة لعرض الرسائل.</div><div id="messages" class="messages"></div><form id="message-form" class="message-form hidden"><input id="message-body" maxlength="10000" placeholder="اكتب رسالتك…" required><button class="btn" type="submit">إرسال</button></form></div></div></section>
+      <section id="notifications-view" class="view hidden"><div class="section-head"><div><h2>الإشعارات</h2><p>تحديثات حسابك ورسائل الإدارة.</p></div></div><div id="notifications" class="stack"></div></section>
+      <section id="feedback-view" class="view hidden"><div class="section-head"><div><h2>الشكاوى والاقتراحات</h2><p>رسالتك تصل للإدارة بشكل خاص.</p></div></div><form id="feedback-form" class="card stack"><label>النوع<select id="feedback-kind"><option value="suggestion">اقتراح لتطوير الموقع</option><option value="complaint">شكوى</option></select></label><label>العنوان<input id="feedback-subject" maxlength="160" required></label><label>التفاصيل<textarea id="feedback-body" rows="4" maxlength="5000" required></textarea></label><button class="btn">إرسال للإدارة</button><p id="feedback-message" class="message"></p></form><h3>رسائلك السابقة</h3><div id="my-feedback" class="stack"></div></section>
+      <section id="admin-view" class="view hidden"><div class="section-head"><div><span class="eyebrow">مساحة الإدارة</span><h2>لوحة الإدارة</h2></div><button id="admin-refresh" class="btn outline small">تحديث</button></div><div id="admin-summary" class="stats-grid"></div><div class="admin-grid"><div class="card"><h3>الشكاوى والاقتراحات</h3><div id="admin-tickets" class="stack"></div></div><div class="card"><h3>البلاغات</h3><div id="admin-reports" class="stack"></div></div></div><div class="card stack"><h3>إرسال إشعار</h3><label>الجمهور<select id="notice-audience"><option value="single">مستخدم واحد</option><option value="selected">مجموعة مستخدمين</option><option value="all">كل المستخدمين</option></select></label><label id="notice-users-wrap">معرّفات المستخدمين (افصل بينها بفاصلة)<input id="notice-users"></label><label>عنوان الإشعار<input id="notice-title" maxlength="160" required></label><label>نص الإشعار<textarea id="notice-body" rows="3" maxlength="3000" required></textarea></label><button id="send-notice" class="btn">إرسال</button><p id="admin-message" class="message"></p></div><div class="card"><h3>المحادثات للمراجعة</h3><p class="muted">تظهر المحادثات للإدارة وفق تنبيه الدردشة المقبول من المستخدمين. سجّل المراجعات إداريًا.</p><div id="admin-chats" class="stack"></div><div id="admin-chat-messages" class="stack"></div></div></section>
+    </section>
+  <footer><span>WASEET | وسيط</span><span>منصة عمل عبر الإنترنت</span><a href="/privacy.html">سياسة الخصوصية</a></footer>
+  </main>
+  <dialog id="chat-notice"><div class="notice"><div class="brand-mark">W</div><h2>تنبيه قبل دخول الدردشة</h2><p>قد تُراجع المحادثات عند الحاجة لحماية المستخدمين ومكافحة الاحتيال. يمكنك الاطلاع على سياسة الخصوصية لاحقًا.</p><button id="accept-chat-notice" class="btn">متابعة</button></div></dialog>
+  <dialog id="report-dialog"><form method="dialog" id="report-form" class="stack"><h2>إرسال بلاغ</h2><label>سبب البلاغ<select id="report-reason"><option>احتيال أو خداع</option><option>محتوى مخالف</option><option>إزعاج أو إساءة</option><option>سبب آخر</option></select></label><label>تفاصيل<textarea id="report-details" rows="3"></textarea></label><div class="toolbar"><button value="cancel" class="btn outline">إلغاء</button><button id="report-submit" value="default" class="btn">إرسال البلاغ</button></div></form></dialog>
+  <div id="toast" role="status" class="toast hidden"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
