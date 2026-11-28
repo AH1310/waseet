@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>وسيط · Waseet</title>
+  <meta name="description" content="منصة الخدمات والمشاريع المستقلة · Freelance services and projects" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b3d91" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splash" class="splash" aria-label="Loading">
+    <img src="icons/icon-512.png" alt="Waseet" width="160" height="160" />
+    <div class="spinner"></div>
+  </div>
+
+  <header class="top">
+    <div class="brand"><img src="icons/icon-192.png" alt="" width="36" height="36" /><strong data-i18n="brand">وسيط</strong></div>
+    <div class="controls">
+      <button id="themeBtn" class="ghost" type="button"></button>
+      <button id="langBtn" class="ghost" type="button"></button>
+      <button id="installBtn" class="primary" type="button" hidden></button>
+      <button id="logoutBtn" class="ghost" type="button" hidden data-i18n="logout"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="heroTitle"></h1>
+      <p data-i18n="heroText"></p>
+    </section>
+
+    <section id="authBox" class="auth">
+      <div class="row">
+        <h2 id="authTitle" data-i18n="signupTitle"></h2>
+        <button id="switchAuth" class="ghost" type="button"></button>
+      </div>
+      <form id="authForm">
+        <input id="fullName" name="fullName" data-i18n-ph="fullName" required />
+        <input id="email" name="email" type="email" data-i18n-ph="email" required autocomplete="email" />
+        <input id="password" name="password" type="password" minlength="8" data-i18n-ph="password" required autocomplete="new-password" />
+        <button class="primary" type="submit" id="authSubmit"></button>
+      </form>
+      <p id="authMsg" class="msg"></p>
+    </section>
+
+    <section id="welcome" class="auth" hidden>
+      <h2 data-i18n="welcomeTitle"></h2>
+      <p id="welcomeText" class="msg"></p>
+    </section>
+
+    <section class="cards">
+      <article><h3 data-i18n="cardServicesT"></h3><p data-i18n="cardServicesD"></p></article>
+      <article><h3 data-i18n="cardProjectsT"></h3><p data-i18n="cardProjectsD"></p></article>
+      <article><h3 data-i18n="cardSafeT"></h3><p data-i18n="cardSafeD"></p></article>
+    </section>
+
+    <section class="notice">
+      <p data-i18n="betaNotice"></p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" data-i18n="privacy"></a> · <a href="#" data-i18n="terms"></a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
